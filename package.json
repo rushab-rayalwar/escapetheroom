@@ -1,0 +1,25 @@
+{
+  "name": "text-adventure-game-in-kn-lang",
+  "version": "1.0.0",
+  "description": "An adventure in a sarcastic and witty world!",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "run": "nodemon index.js"
+  },
+  "keywords": [
+    "Node",
+    "JS",
+    "KN",
+    "LANG",
+    "Console",
+    "Based",
+    "Game"
+  ],
+  "author": "RUSHAB'",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

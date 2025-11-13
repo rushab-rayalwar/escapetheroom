@@ -1,0 +1,131 @@
+[
+    {
+      "_id": "PLAYER_SPAWN",
+      "name": "PLAYER_SPAWN",
+      "description": [
+        "An oddly welcoming room.",
+        "A sign points left ←",
+        "But a message scribbled on the wall declares:",
+        "Progress straight through this door! Follow the signs… or don’t.",
+        "Oh wait! Look down, you've got your NPC robo friend CHATTY!!"
+      ],
+      "chatty": [
+        "Like it or not, I’m gonna follow you… just saying.",
+        "So, uh… which direction are *we* going??",
+        "Do you see the crippled note there?",
+        "Maybe pick it up?"
+      ],
+      "exits": [
+        { "direction": "straight", "to": "HALLWAY", "closed": false },
+        { "direction": "left", "to": "GARAGE", "closed": false }
+      ],
+      "items": [
+        { "name": "Crippled Note", "actions": "Take and Read", "hidden": false }
+      ]
+    },
+  
+    {
+      "_id": "HALLWAY",
+      "name": "HALLWAY",
+      "description": [
+        "A long, dim hallway stretches ahead.",
+        "The tube lights above flicker like they’re running on borrowed electricity.",
+        "Dusty footprints lead forward… none of them look like yours.",
+        "A rusty key lies on the cold floor, placed so obviously it’s almost rude.",
+        "The silence here feels intentional.\n"
+      ],
+      "chatty": [
+        "**BRRRRR** Hey, I think that key might come in handy later. Just a hunch!"
+      ],
+      "exits": [
+        { "direction": "back", "to": "HOME", "closed": false },
+        { "direction": "left", "to": "LOCKED_DOOR", "closed": true, "requires": "Rusty Key" },
+        { "direction": "right", "to": "STORAGE_ROOM", "closed": false }
+      ],
+      "items": [
+        { "name": "Rusty Key", "actions": "Take", "hidden": false }
+      ]
+    },
+  
+    {
+      "_id": "LOCKED_DOOR",
+      "name": "LOCKED DOOR ROOM",
+      "description": [
+        "A small chamber with a single heavy door at the far end.",
+        "The door looks ancient and offended — bolted shut and passive-aggressively immovable.",
+        "On a crate near the wall, a flashlight sits half-buried in dust, its lens dull but promising.\n"
+      ],
+      "chatty": [
+        "Doors love attention. This one prefers silence."
+      ],
+      "exits": [
+        { "direction": "back", "to": "HALLWAY", "closed": false },
+        { "direction": "north", "to": "BED_ROOM", "closed": true, "requires": "Rusty Key" }
+      ],
+      "items": [
+        { "name": "Flashlight", "actions": "Take", "hidden": false }
+      ]
+    },
+  
+    {
+      "_id": "STORAGE_ROOM",
+      "name": "STORAGE ROOM",
+      "description": [
+        "You step into a cluttered storage space. Stacks of boxes lean like sleepy giants.",
+        "It is very dark here — you can't see much without a light source.",
+        "A dusty crate in the corner has a faint sticker with a printed image: it shows a bed room with a window hidden behind a cupboard.\n"
+      ],
+      "chatty": [
+        "I can't see a thing. Either the lights are broken or the architect hates us."
+      ],
+      "dark": true,
+      "image": "bedroom_window_behind_cupboard",
+      "exits": [
+        { "direction": "back", "to": "HALLWAY", "closed": false },
+        { "direction": "east", "to": "BED_ROOM", "closed": false }
+      ],
+      "items": [
+        { "name": "Dusty Box", "actions": "Search", "hidden": true }
+      ]
+    },
+  
+    {
+      "_id": "BED_ROOM",
+      "name": "BED ROOM",
+      "description": [
+        "A modest bed room smells faintly of old perfume and bad decisions.",
+        "There is a large cupboard against one wall. Something about it looks off — like it's hiding secrets.",
+        "A faint outline on the floor shows where a window should be, but you can't see it clearly until you shift the cupboard.\n"
+      ],
+      "chatty": [
+        "This place gives me weird vibes. Move the cupboard? Or pretend you didn't see anything?"
+      ],
+      "exits": [
+        { "direction": "south", "to": "LOCKED_DOOR", "closed": false },
+        { "direction": "west", "to": "STORAGE_ROOM", "closed": false }
+      ],
+      "items": [
+        { "name": "Cupboard", "actions": "Shift", "hidden": false },
+        { "name": "Window", "actions": "Break", "hidden": true, "requires": "Axe", "final": true }
+      ]
+    },
+  
+    {
+      "_id": "GARAGE",
+      "name": "GARAGE",
+      "description": [
+        "A dusty garage with a workbench, old posters, and a suspiciously sharp-looking axe leaning against a shelf.",
+        "The left arrow in the home made sense after all — this place clearly stores useful things.\n"
+      ],
+      "chatty": [
+        "Axes are dramatic tools. Use responsibly… or don’t."
+      ],
+      "exits": [
+        { "direction": "back", "to": "PLAYER_SPAWN", "closed": false }
+      ],
+      "items": [
+        { "name": "Axe", "actions": "Take", "hidden": false }
+      ]
+    }
+  ]
+  
